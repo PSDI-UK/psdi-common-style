@@ -24,7 +24,7 @@
 # service visit http://localhost:8080 in your browser.
 #
 
-FROM nginx:1.31.9-alpine
+FROM nginx:1.31.10-alpine
 
 ARG TAG
 ENV TAG=$TAG
