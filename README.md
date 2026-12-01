@@ -77,15 +77,15 @@ setHeaderLinksSource("./header-links.html");
 
 Let's explain each of these functions:
 
-* `setTitle()`
+- `setTitle()`
 
 This determines the text that will appear in the header, identifying the website (the whole site, not the specific page). If this function is not called, the text will be blank.
 
-* `setBrandLinkTarget()`
+- `setBrandLinkTarget()`
 
 This sets the target that the PSDI brand in the header (including site title) will link to. By default, this is "./", which will link to an "index.html" page in the same directory as this file. If this default is fine, this function does not need to be called. If not (e.g. if the site's homepage is in a different directory), it must be called to set the proper address.
 
-* `setHeaderLinksSource()`
+- `setHeaderLinksSource()`
 
 This sets the location of an html file which should contain a list of links which you wish to appear in the top-right of the header, typically linking to different pages within the site. The content of this file should look something like:
 
@@ -101,9 +101,9 @@ It is possible for different pages within the same site to each link to differen
 
 Some situations in which you might need to call this function are:
 
-* You wish to put the header links in a file with a different name
-* You wish for the header links to differ between different pages in the same directory
-* It is not possible or convenient to put a "header-links.html" file alongside a page (e.g. if the page needs to be built and placed in a directory which doesn't yet exist)
+- You wish to put the header links in a file with a different name
+- You wish for the header links to differ between different pages in the same directory
+- It is not possible or convenient to put a "header-links.html" file alongside a page (e.g. if the page needs to be built and placed in a directory which doesn't yet exist)
 
 ## How to Use
 
@@ -117,15 +117,15 @@ A hybrid approach is also possible, such as using remote images, stylesheets, an
 
 **Advantages:**
 
-* Easier to set up in most cases, especially for static HTML sites which don't already use a builder
-* Updates to common elements will be applied immediately, without needing to wait for a rebuild
+- Easier to set up in most cases, especially for static HTML sites which don't already use a builder
+- Updates to common elements will be applied immediately, without needing to wait for a rebuild
 
 **Disadvantages:**
 
-* May be difficult or impossible to implement with some site builders (notably Docusaurus)
-* In the case that a breaking change and/or bug is pushed through to this project, or the site for this project goes down, will immediately affect and break the display of dependent project
-* For live versions of HTML elements in particular, will result in slightly longer load times for pages
-* Customisation of common HTML elements is limited to what the interface provides
+- May be difficult or impossible to implement with some site builders (notably Docusaurus)
+- In the case that a breaking change and/or bug is pushed through to this project, or the site for this project goes down, will immediately affect and break the display of dependent project
+- For live versions of HTML elements in particular, will result in slightly longer load times for pages
+- Customisation of common HTML elements is limited to what the interface provides
 
 #### Images
 
@@ -157,14 +157,13 @@ Linking a remote stylesheet in either of these methods will generally have no ne
 
 #### Scripts
 
-At present, the common script file is only necessary to use if you're also using the common HTML elements (whether using them live or building with them). If you are doing this, you must import the script in any HTML file which loads these elements by adding the following lines to their headers:
+At present, the common script file is only necessary to use if you're also using the common HTML elements (whether using them live or building with them). If you are doing this, you must import the script in any HTML file which loads these elements by adding the following line to their headers:
 
 ```HTML
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
 <script src="https://psdi-uk.github.io/psdi-common-style/js/psdi-common.js" type="module"></script>
 ```
 
-The former line loads JQuery, which is a dependency for the common script, and the second line loads the script itself. This will set up necessary functions to be called when the page is otherwise finished loading to load in the common HTML elements (if applicable), hook up JS functions where applicable, and remove the page loading cover if one exists.
+This script will set up necessary functions to be called when the page is otherwise finished loading to load in the common HTML elements (if applicable), hook up JS functions where applicable, and remove the page loading cover if one exists.
 
 #### HTML Elements
 
@@ -226,15 +225,15 @@ The common stylesheet sets this cover to match the page's background color, in f
 
 **Advantages:**
 
-* More resilient to outages and bugs; things can only possibly break when your project triggers a build
-* Can work with any site builder, including ones such as Docusaurus which can't use live assets
-* Can avoid longer page loads which result from loading remote HTML assets
-* Allows deeper customisation of HTML elements
+- More resilient to outages and bugs; things can only possibly break when your project triggers a build
+- Can work with any site builder, including ones such as Docusaurus which can't use live assets
+- Can avoid longer page loads which result from loading remote HTML assets
+- Allows deeper customisation of HTML elements
 
 **Disadvantages:**
 
-* More work to implement for most site builders
-* Updates to common assets won't be reflected until site is rebuilt
+- More work to implement for most site builders
+- Updates to common assets won't be reflected until site is rebuilt
 
 #### Overview
 
@@ -310,9 +309,9 @@ By default, the assets will be copied to `css`, `html`, `img`, and `js` director
 
 The following projects use public resources deployed by this project, and should be tested before any changes are made live to ensure no bugs are introduced:
 
-* [PSDI Metadata](https://github.com/PSDI-UK/metadata) (live)
-* [Docusaurus Pages](http://github.com/PSDI-UK/docusaurus-pages) (downloaded)
-* [PSDI Home](https://psdistg.wpengine.com/) (live)
+- [PSDI Metadata](https://github.com/PSDI-UK/metadata) (live)
+- [Docusaurus Pages](http://github.com/PSDI-UK/docusaurus-pages) (downloaded)
+- [PSDI Home](https://psdistg.wpengine.com/) (live)
 
 ## Testing
 
@@ -322,12 +321,12 @@ In order to allow testing of changes to the deployed assets of this project with
 2. When ready, push the feature branch to the fork, and merge it into the `main` branch of the fork. If this is the first time setting up the fork, you will need to manually enable GitHub Pages and the deployment workflow for it, then trigger the workflow
 3. Wait for the GitHub Actions job on the fork has completed and the changes to be live
 4. For each dependent project in [the list above](#dependent-projects) (ideally all of them, but at minimum test on one which uses all changed elements):
-    1. Pull the most recent version of its `main` branch locally
-    2. If desired, create a temporary branch for testing any changes
-    3. Do a global find-and-replace in the project of "psdi-uk.github.io/css-template" to "brgillis.github.io/css-template"
-    4. Save all changed files, and do a clean local build of the project
-    5. Check the built site locally and ensure that all components provided by this project are working correctly
-    6. If any issues are found, correct them, wait for redeployment, and repeat until checks pass for all dependent projects
+   1. Pull the most recent version of its `main` branch locally
+   2. If desired, create a temporary branch for testing any changes
+   3. Do a global find-and-replace in the project of "psdi-uk.github.io/css-template" to "brgillis.github.io/css-template"
+   4. Save all changed files, and do a clean local build of the project
+   5. Check the built site locally and ensure that all components provided by this project are working correctly
+   6. If any issues are found, correct them, wait for redeployment, and repeat until checks pass for all dependent projects
 5. Once all checks pass, clean up any changes to projects you were testing with (reset if you didn't commit anything, or if on a branch, switch back to the main branch and discard the testing branch), open a pull request to merge the `main` branch of the fork into the `main` branch of the origin project
 6. Undertake standard checks for a PR, and once it's passed, the branch can be merged
 7. Clean up, including pushing the new state of the origin project to the fork
