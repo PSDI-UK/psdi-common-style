@@ -1,5 +1,11 @@
 # Changelog for PSDI Common Style project
 
+## v0.16.0
+
+### Dependency Changes
+
+- jQuery is no longer a dependency for projects using `psdi-common.js`
+
 ## v0.15.4
 
 ### Dependency Changes
