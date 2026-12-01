@@ -108,7 +108,9 @@ function finalizeLoad() {
   // Decrement the load steps and check if all steps are finished. If so, remove the cover
   --loadSteps;
   if (loadSteps <= 0) {
-    document.getElementById("cover").style.display = "none";
+    const cover = document.getElementById("cover");
+    cover.classList.remove("fading");
+    cover.style.display = "none";
   }
 }
 
@@ -135,8 +137,7 @@ export function addHeaderLinks() {
 document.addEventListener("DOMContentLoaded", function () {
 
   // Start fading out the cover over one second as a failsafe in case something goes wrong and it never gets removed
-  // TODO: Figure out how to do this without jquery
-  $("#cover").fadeOut(1000);
+  document.getElementById("cover").classList.add("fading");
 
   // Count the elements we'll need to load first, to avoid prematurely removing the cover
   // We load an element only if it's a pure stub with no children; otherwise we assume it is intended to be used
