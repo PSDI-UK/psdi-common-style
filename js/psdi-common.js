@@ -137,7 +137,9 @@ export function addHeaderLinks() {
 document.addEventListener("DOMContentLoaded", function () {
 
   // Start fading out the cover over one second as a failsafe in case something goes wrong and it never gets removed
-  document.getElementById("cover").classList.add("fading");
+  const coverEl = document.getElementById("cover");
+  if (coverEl)
+    coverEl.classList.add("fading");
 
   // Count the elements we'll need to load first, to avoid prematurely removing the cover
   // We load an element only if it's a pure stub with no children; otherwise we assume it is intended to be used
