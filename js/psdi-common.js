@@ -108,9 +108,11 @@ function finalizeLoad() {
   // Decrement the load steps and check if all steps are finished. If so, remove the cover
   --loadSteps;
   if (loadSteps <= 0) {
-    const cover = document.getElementById("cover");
-    cover.classList.remove("fading");
-    cover.style.display = "none";
+    const coverEl = document.getElementById("cover");
+    if (coverEl) {
+      coverEl.classList.remove("fading");
+      coverEl.style.display = "none";
+    }
   }
 }
 
@@ -127,8 +129,11 @@ export function addHeaderLinks() {
     console.log(response.statusText);
     return "ERROR: Could not load header links";
   }).then((text) => {
-    headerLinksParent.innerHTML = text;
-    headerLinksParent.appendChild(modeToggle);
+    if (headerLinksParent) {
+      headerLinksParent.innerHTML = text;
+      if (modeToggle)
+        headerLinksParent.appendChild(modeToggle);
+    }
     connectModeToggleButton();
     finalizeLoad();
   });
@@ -137,7 +142,9 @@ export function addHeaderLinks() {
 document.addEventListener("DOMContentLoaded", function () {
 
   // Start fading out the cover over one second as a failsafe in case something goes wrong and it never gets removed
-  document.getElementById("cover").classList.add("fading");
+  const coverEl = document.getElementById("cover");
+  if (coverEl)
+    coverEl.classList.add("fading");
 
   // Count the elements we'll need to load first, to avoid prematurely removing the cover
   // We load an element only if it's a pure stub with no children; otherwise we assume it is intended to be used
@@ -164,23 +171,27 @@ document.addEventListener("DOMContentLoaded", function () {
   if (loadHeader) {
     fetch(headerSource).then(async (response) => {
       if (response.ok) {
-        document.getElementById("psdi-header").innerHTML = await response.text();
+        const headerEl = document.getElementById("psdi-header");
+        if (headerEl)
+          headerEl.innerHTML = await response.text();
 
         // Check if we should replace the title link by if a value is set, or if the value in the header matches
         // the original value in the source
-        let titleLinkElement = document.querySelector("#psdi-header a.navbar__title");
-        if (!useDefaultTitleLink || String(titleLinkElement.href) == ORIG_TITLE_LINK)
-          titleLinkElement.href = titleLinkTarget;
+        const titleLinkEl = document.querySelector("#psdi-header a.navbar__title");
+        if (titleLinkEl && (!useDefaultTitleLink || String(titleLinkEl.href) == ORIG_TITLE_LINK))
+          titleLinkEl.href = titleLinkTarget;
 
         // Check if we should replace the title by if a value is set, or if the value in the header matches
         // the original value in the source
-        let titleElement = document.querySelector("#psdi-header .navbar__title h5");
-        if (!useDefaultTitle || String(titleElement.textContent) == ORIG_TITLE)
-          titleElement.textContent = title;
+        const titleEl = document.querySelector("#psdi-header .navbar__title h5");
+        if (titleEl && (!useDefaultTitle || String(titleEl.textContent) == ORIG_TITLE))
+          titleEl.textContent = title;
         addHeaderLinks();
       } else {
         console.log(response.statusText);
-        document.getElementById("psdi-header").textContent = "ERROR: Could not load page header";
+        const headerEl = document.getElementById("psdi-header");
+        if (headerEl)
+          headerEl.textContent = "ERROR: Could not load page header";
         connectModeToggleButton();
         finalizeLoad();
       }
@@ -197,7 +208,9 @@ document.addEventListener("DOMContentLoaded", function () {
       console.log(response.statusText);
       return "ERROR: Could not load page footer";
     }).then((text) => {
-      document.getElementById("psdi-footer").innerHTML = text;
+      const footerEl = document.getElementById("psdi-footer");
+      if (footerEl)
+        footerEl.innerHTML = text;
       finalizeLoad();
     });
   }
